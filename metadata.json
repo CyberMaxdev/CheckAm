@@ -1,0 +1,6 @@
+{
+  "name": "CheckAm",
+  "description": "Universal product authenticity checker, counterfeit reporting platform, and geospatial traceability dashboard for Nigeria.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet.markercluster/dist/MarkerCluster.Default.css";
+
+@theme {
+  --color-checkam-lime: #C6FF00;
+  --color-checkam-lime-hover: #B5EB00;
+  --color-checkam-forest: #042326;
+  --color-checkam-forest-soft: #0A383C;
+  --color-checkam-canvas: #F6F8F7;
+  --color-checkam-border: #DCE3E0;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6F8F7;
+    color: #042326;
+  }
+
+  .dark body {
+    background-color: #031517;
+    color: #F1F5F4;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #042326;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #C6FF00;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean Leaflet container styling matching CheckAm surface */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #E8ECEA;
+  z-index: 1;
+}
+
+.dark .leaflet-container {
+  background: #0A2528;
+}
+
+/* CheckAm MarkerCluster bubbles */
+.checkam-cluster-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #042326;
+  color: #C6FF00;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  border: 2px solid #C6FF00;
+  box-shadow: 0 2px 8px rgba(4, 35, 38, 0.35);
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.88) contrast(1.06);
+}
